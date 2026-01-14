@@ -1,0 +1,219 @@
+.music-section {
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  background: transparent;
+  margin-left: 260px;
+  padding: 100px 260px 100px 24px;
+  transition: margin-left 0.4s ease, width 0.4s ease, padding-left 0.4s ease, opacity 0.3s ease;
+  opacity: 1;
+  box-sizing: border-box;
+  scroll-margin-top: 24px;
+}
+
+.music-section.events-folded {
+  margin-left: 60px;
+  width: calc(100% - 60px);
+  padding-left: 24px;
+}
+
+.music-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.music-title-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.music-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  margin: 0;
+  line-height: 1;
+}
+
+.music-subtitle {
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  line-height: 1;
+}
+
+.music-loading {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  text-align: center;
+  padding: 60px 0;
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.music-section.events-folded .music-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.music-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.music-card:hover {
+  transform: translateY(-8px);
+  opacity: 0.9;
+}
+
+.music-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  margin-bottom: 20px;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-card-image::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.music-card-image.placeholder::after {
+  content: '♪';
+  position: absolute;
+  font-size: 48px;
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 300;
+}
+
+.music-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.music-card:hover .music-card-image img {
+  transform: scale(1.05);
+}
+
+.music-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.music-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  line-height: 1.3;
+  transition: font-size 0.4s ease;
+}
+
+.music-section.events-folded .music-card-title {
+  font-size: 18px;
+}
+
+.music-card-artist {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+}
+
+.music-card-date {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .music-section {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 80px 40px 80px 24px;
+  }
+
+  .music-section.events-folded {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-left: 24px;
+  }
+
+  .music-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .music-section {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 60px 30px 60px 24px;
+  }
+
+  .music-section.events-folded {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-left: 24px;
+  }
+
+  .music-title-wrapper {
+    margin-bottom: 40px;
+    gap: 20px;
+  }
+
+  .music-title {
+    font-size: 20px;
+  }
+
+  .music-subtitle {
+    font-size: 15px;
+  }
+
+  .music-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+  }
+}

@@ -1,0 +1,198 @@
+.shop-section {
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  background: transparent;
+  margin-left: 260px;
+  padding: 100px 260px 100px 24px;
+  transition: margin-left 0.4s ease, width 0.4s ease, padding-left 0.4s ease, opacity 0.3s ease;
+  opacity: 1;
+  box-sizing: border-box;
+  scroll-margin-top: 24px;
+}
+
+.shop-section.events-folded {
+  margin-left: 60px;
+  width: calc(100% - 60px);
+  padding-left: 24px;
+}
+
+.shop-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.shop-title-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.shop-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  margin: 0;
+  line-height: 1;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.shop-section.events-folded .shop-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.shop-card:hover {
+  transform: translateY(-8px);
+  opacity: 0.9;
+}
+
+.shop-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  margin-bottom: 20px;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shop-card-image::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.shop-card-image.placeholder::after {
+  content: '🛍️';
+  position: absolute;
+  font-size: 48px;
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 300;
+}
+
+.shop-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.shop-card:hover .shop-card-image img {
+  transform: scale(1.05);
+}
+
+.shop-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  line-height: 1.3;
+  transition: font-size 0.4s ease;
+}
+
+.shop-section.events-folded .shop-card-title {
+  font-size: 18px;
+}
+
+.shop-card-description {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+}
+
+.shop-card-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .shop-section {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 80px 40px 80px 24px;
+  }
+
+  .shop-section.events-folded {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-left: 24px;
+  }
+
+  .shop-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-section {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 60px 30px 60px 24px;
+  }
+
+  .shop-section.events-folded {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding-left: 24px;
+  }
+
+  .shop-title-wrapper {
+    margin-bottom: 40px;
+    gap: 20px;
+  }
+
+  .shop-title {
+    font-size: 20px;
+  }
+
+  .shop-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+  }
+}
